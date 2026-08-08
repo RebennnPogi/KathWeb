@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Surprise For You 💖</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <!-- Lightweight Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <main class="app-container">
+    
+    <!-- Stage 1: Initial Question -->
+    <section class="card hero-card" id="stage1">
+      <div class="cat-avatar">🐱✨</div>
+      <h1 class="main-title">Lovelove mo ba ako?</h1>
+      <p class="sub-title">I made something special just for you...</p>
+
+      <div class="btn-group">
+        <button id="yesBtn" onclick="handleValentineYes()">YES 💕</button>
+        <button id="noBtn" onmouseover="handleNoInteraction()" onclick="handleNoInteraction()">No</button>
+      </div>
+    </section>
+
+    <!-- Stage 2: Love Mo Ako Prompt -->
+    <section class="card hero-card hidden" id="stage2">
+      <div class="cat-avatar">💖✨</div>
+      <h1 class="main-title">Weh pero love mo nga ako? 🥹</h1>
+      <p class="sub-title">Choose carefully!</p>
+
+      <div class="btn-group">
+        <button id="loveYesBtn" onclick="handleLoveYes()">Super Yes! 💖</button>
+        <button id="loveNoBtn" onmouseover="playfulLoveNo()" onclick="playfulLoveNo()">No 😜</button>
+      </div>
+    </section>
+
+    <!-- Stage 3: Main Hub -->
+    <div class="surprise-content hidden" id="surpriseSection">
+
+      <!-- Interactive Sunflower Card -->
+      <section class="card bloom-card">
+        <h2>Tap the Sunflower to See it Bloom 🌻</h2>
+        
+        <div class="sunflower-wrapper" id="sunflowerContainer" onclick="bloomSunflower()">
+          <svg class="sunflower-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+              <linearGradient id="centerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#78350f" />
+                <stop offset="100%" stop-color="#451a03" />
+              </linearGradient>
+            </defs>
+
+            <!-- Stem & Leaves -->
+            <path d="M100 130 Q 95 180 100 230" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/>
+            <path d="M98 175 C 70 165, 50 180, 65 195 C 80 195, 95 185, 98 175 Z" fill="#22c55e"/>
+            <path d="M102 160 C 130 150, 150 165, 135 180 C 120 180, 105 170, 102 160 Z" fill="#22c55e"/>
+
+            <!-- Layered Vector Petals -->
+            <g id="petalGroup" class="petals-group">
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(30 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(60 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(90 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(120 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(150 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(180 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(210 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(240 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(270 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(300 100 80)"/>
+              <path class="petal" d="M100 20 C105 45 105 65 100 80 C95 65 95 45 100 20Z" fill="url(#petalGrad)" transform="rotate(330 100 80)"/>
+            </g>
+
+            <!-- Seed Center -->
+            <circle cx="100" cy="80" r="26" fill="url(#centerGrad)" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="100" cy="80" r="20" fill="none" stroke="#d97706" stroke-dasharray="3,3"/>
+          </svg>
+        </div>
+
+        <div class="bloom-message hidden" id="bloomMessage">
+          <p>✨ "Like a sunflower, my world brightens up whenever you're around!" ✨</p>
+        </div>
+      </section>
+
+      <!-- Upgraded Modern Aesthetic Rave Sheep Feature -->
+      <section class="card sheep-card">
+        <h2>Meet Rave the Sheep 🐑💛</h2>
+        <p class="sheep-subtitle">Tap to make Rave bounce & say hello!</p>
+
+        <div class="sheep-interactive-wrapper" id="sheepWrapper" onclick="petSheep(event)">
+          <div class="sheep-speech-bubble" id="sheepBubble">My Name is Rave 💛</div>
+          
+          <!-- Modern Cute Aesthetic Vector Art -->
+          <svg class="sheep-svg" id="sheepSvg" viewBox="0 0 200 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sleepwearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="100%" stop-color="#facc15" />
+              </linearGradient>
+              <linearGradient id="woolGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#fef9c3" />
+              </linearGradient>
+              <linearGradient id="faceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe4e6" />
+                <stop offset="100%" stop-color="#fecdd3" />
+              </linearGradient>
+            </defs>
+
+            <!-- Ambient Soft Shadow -->
+            <ellipse cx="100" cy="172" rx="58" ry="10" fill="rgba(217, 119, 6, 0.12)" />
+
+            <!-- Sleepwear Feet / Little Boots -->
+            <rect class="sheep-leg" x="66" y="132" width="16" height="30" rx="8" fill="#facc15" />
+            <rect class="sheep-leg" x="88" y="132" width="16" height="30" rx="8" fill="#eab308" />
+            <rect class="sheep-leg" x="110" y="132" width="16" height="30" rx="8" fill="#facc15" />
+            <rect class="sheep-leg" x="130" y="132" width="16" height="30" rx="8" fill="#eab308" />
+
+            <!-- Soft Modern Cloud Body -->
+            <g class="sheep-body-wool">
+              <circle cx="65" cy="102" r="32" fill="url(#woolGrad)" />
+              <circle cx="95" cy="85" r="36" fill="url(#woolGrad)" />
+              <circle cx="128" cy="92" r="34" fill="url(#woolGrad)" />
+              <circle cx="148" cy="110" r="28" fill="url(#woolGrad)" />
+              <circle cx="112" cy="125" r="30" fill="url(#woolGrad)" />
+              <circle cx="78" cy="122" r="30" fill="url(#woolGrad)" />
+            </g>
+
+            <!-- Yellow Baby Sleepwear Onesie Overlay -->
+            <path d="M 48 108 Q 100 78 152 108 Q 158 148 100 152 Q 42 148 48 108 Z" fill="url(#sleepwearGrad)" />
+            
+            <!-- Modern Onesie Details: Collar, Seams & Buttons -->
+            <path d="M 82 98 Q 100 108 118 98" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="100" cy="112" r="3.5" fill="#ca8a04" />
+            <circle cx="100" cy="128" r="3.5" fill="#ca8a04" />
+            <!-- Little Sleepwear Pocket -->
+            <rect x="122" y="120" width="14" height="12" rx="3" fill="#fde047" stroke="#eab308" stroke-width="1.5" />
+
+            <!-- Ears -->
+            <g class="sheep-ears">
+              <ellipse class="sheep-ear ear-left" cx="38" cy="80" rx="16" ry="8" fill="#f43f5e" transform="rotate(-25 38 80)" />
+              <ellipse class="sheep-ear ear-right" cx="102" cy="80" rx="16" ry="8" fill="#f43f5e" transform="rotate(25 102 80)" />
+            </g>
+
+            <!-- Chibi Face Base -->
+            <rect x="50" y="65" width="40" height="44" rx="20" fill="url(#faceGrad)" />
+
+            <!-- Wool Crown / Head Cloud -->
+            <circle cx="58" cy="60" r="14" fill="url(#woolGrad)" />
+            <circle cx="70" cy="52" r="16" fill="url(#woolGrad)" />
+            <circle cx="82" cy="60" r="14" fill="url(#woolGrad)" />
+
+            <!-- Ultra-Cute Anime Eyes -->
+            <g class="sheep-eyes">
+              <!-- Left Eye -->
+              <ellipse cx="61" cy="82" rx="4" ry="5.5" fill="#0f172a" />
+              <circle cx="59.5" cy="80" r="1.8" fill="#ffffff" />
+              <circle cx="62.5" cy="84" r="0.8" fill="#ffffff" />
+
+              <!-- Right Eye -->
+              <ellipse cx="79" cy="82" rx="4" ry="5.5" fill="#0f172a" />
+              <circle cx="77.5" cy="80" r="1.8" fill="#ffffff" />
+              <circle cx="80.5" cy="84" r="0.8" fill="#ffffff" />
+            </g>
+
+            <!-- Rosy Cheek Blush -->
+            <ellipse cx="56" cy="90" rx="5" ry="3" fill="#fb7185" opacity="0.75" />
+            <ellipse cx="84" cy="90" rx="5" ry="3" fill="#fb7185" opacity="0.75" />
+
+            <!-- Sweet W-Smile -->
+            <path d="M 66 90 Q 70 94 70 90 Q 70 94 74 90" stroke="#e11d48" stroke-width="2" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+
+        <div class="sheep-counter-tag">
+          Pets given to Rave: <span id="petCount">0</span> 💖
+        </div>
+      </section>
+
+      <!-- Romantic Love Letter -->
+      <section class="card letter-card">
+        <div class="letter-header">
+          <h2>To My Favorite Person 💌</h2>
+          <span class="date-tag">Always & Forever</span>
+        </div>
+        <p class="letter-body">
+          Every single day with you is my favorite day. Thank you for bringing so much warmth, light, and sweetness into my life. You mean the absolute world to me! I love you so much every day Itlog, I miss you so much!
+        </p>
+      </section>
+
+      <!-- Gallery Launcher -->
+      <section class="card gallery-launcher-card">
+        <h2>Meet itlog kong GF 📸</h2>
+        <p>Showcasing some of our moments...</p>
+        <button class="launch-gallery-btn" onclick="openGallerySection()">Open Memory Showcase ✨</button>
+      </section>
+
+      <!-- Secret Note Trigger -->
+      <section class="card secret-card" onclick="openModal()">
+        <h3>Why Sunflowers & Yellow? 🌻💛</h3>
+        <p>Tap here to read my secret note...</p>
+      </section>
+
+    </div>
+
+    <!-- Enlarged Gallery Showcase -->
+    <section class="card slideshow-section hidden" id="slideshowSection">
+      <div class="slideshow-header">
+        <button class="back-btn" onclick="closeGallerySection()">↩ Back to Main</button>
+        <div class="slideshow-controls">
+          <button id="playPauseBtn" class="toggle-play-btn" onclick="toggleAutoPlay()">⏸ Pause</button>
+          <span class="slide-counter" id="slideCounter">1 / 10</span>
+        </div>
+      </div>
+
+      <div class="aesthetic-frame">
+        <button class="nav-btn prev-btn" onclick="changeSlide(-1)">❮</button>
+        
+        <div class="slide-card">
+          <div class="img-wrapper">
+            <img id="slideImg" src="love1.jpg" alt="Memory Photo">
+            <img id="slideImg" src="love2.jpg" alt="Memory Photo">
+            <img id="slideImg" src="love3.jpg" alt="Memory Photo">
+            <img id="slideImg" src="love4.jpg" alt="Memory Photo">
+            <img id="slideImg" src="love5.jpg" alt="Memory Photo">
+            <img id="slideImg" src="love6.jpg" alt="Memory Photo">
+            <img id="slideImg" src="love7.jpg" alt="Memory Photo">
+            <img id="slideImg" src="love8.jpg" alt="Memory Photo">
+            <img id="slideImg" src="love9.jpg" alt="Memory Photo">
+            <img id="slideImg" src="love10.jpg" alt="Memory Photo">
+          </div>
+          <div class="slide-info">
+            <span class="slide-date" id="slideDate">OCTOBER 18</span>
+            <h3 class="slide-title" id="slideTitle">First Date</h3>
+          </div>
+        </div>
+
+        <button class="nav-btn next-btn" onclick="changeSlide(1)">❯</button>
+      </div>
+
+      <!-- Carousel Pagination Dots -->
+      <div class="dots-container" id="dotsContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- Secret Modal -->
+  <div id="secretModal" class="modal-overlay" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2>The Meaning of Sunflowers 🌻</h2>
+      <p>
+        Sunflowers always stand proud and turn toward the light. Just like a sunflower, my heart always naturally turns toward your warmth, laughter, and joy.
+        <br><br>
+        Yellow symbolizes warmth, bright days, and comforting happiness—everything you bring into my life! 💛
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
